@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { use } from 'react';
 import { NavLink } from 'react-router';
 import './navbar.css'
+import { AuthContext } from '../../main';
 
 const Navbar = () => {
 
+    const userinfo = use(AuthContext);
+    console.log(userinfo)
     const links=<>
     <li><NavLink to={'/'}>Home</NavLink></li>  
     <li><NavLink to={'login'}>Sign in</NavLink></li>  

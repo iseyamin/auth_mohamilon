@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { createContext, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
@@ -8,6 +8,12 @@ import Root from './Layouts/Root.jsx';
 import Home from './Components/Home/Home.jsx';
 import Login from './Components/Login/Login.jsx';
 import Signup from './Components/Signup/Signup.jsx';
+
+export const AuthContext= createContext(null);
+
+const userInfo={
+  email: 'abc@getMultiFactorResolver.com'
+}
 
 const router = createBrowserRouter([
   {
@@ -30,6 +36,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthContext value={userInfo}>
+      <RouterProvider router={router} />
+    </AuthContext>
   </StrictMode>,
 )
