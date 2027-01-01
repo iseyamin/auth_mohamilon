@@ -8,6 +8,7 @@ import Root from './Layouts/Root.jsx';
 import Home from './Components/Home/Home.jsx';
 import Login from './Components/Login/Login.jsx';
 import Signup from './Components/Signup/Signup.jsx';
+import AuthProvider from './Context/AuthProvider.jsx';
 
 export const AuthContext= createContext(null);
 
@@ -36,8 +37,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthContext value={userInfo}>
+    <AuthProvider>
       <RouterProvider router={router} />
-    </AuthContext>
+    </AuthProvider>
   </StrictMode>,
 )
